@@ -43,6 +43,71 @@ Whether you're a beginner learning full-stack development or an experienced deve
 
 ---
 
+## 🚀 Déploiement Vercel + PostgreSQL
+
+Ce dépôt est prêt pour héberger le backend Django sur Vercel avec une base PostgreSQL.
+
+### 1️⃣ Créer la base de données
+
+Dans Vercel :
+
+1. Importez le projet depuis GitHub.
+2. Ouvrez le projet Vercel.
+3. Allez dans **Storage / Marketplace**.
+4. Ajoutez une base **Postgres** (Neon, Supabase, ou autre fournisseur proposé).
+5. Copiez l'URL de connexion PostgreSQL.
+
+### 2️⃣ Variables d'environnement Vercel
+
+Ajoutez ces variables dans **Project Settings > Environment Variables** :
+
+```env
+SECRET_KEY=une-cle-django-longue-et-secrete
+DEBUG=False
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
+ALLOWED_HOSTS=.vercel.app,votre-domaine.com
+CORS_ALLOWED_ORIGINS=https://votre-frontend.vercel.app
+CSRF_TRUSTED_ORIGINS=https://votre-backend.vercel.app
+```
+
+> Si Vercel injecte automatiquement `POSTGRES_URL` au lieu de `DATABASE_URL`, créez aussi une variable `DATABASE_URL` avec la même valeur.
+
+### 3️⃣ Déployer
+
+Le fichier `vercel.json` route toutes les requêtes vers Django via `api/index.py`.
+Le build lance automatiquement :
+
+```bash
+python backend/manage.py collectstatic --noinput
+```
+
+### 4️⃣ Lancer les migrations sur PostgreSQL
+
+Après avoir créé la base, lancez les migrations avec la vraie valeur de `DATABASE_URL` :
+
+```bash
+cd backend
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require" python manage.py migrate
+```
+
+Puis créez un administrateur si nécessaire :
+
+```bash
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require" python manage.py createsuperuser
+```
+
+### 5️⃣ Endpoints utiles
+
+| Endpoint | Description |
+|---|---|
+| `/api/register/` | Inscription |
+| `/api/login/` | Connexion JWT |
+| `/api/tasks/` | CRUD des tâches |
+| `/api/me/` | Utilisateur connecté |
+| `/admin/` | Admin Django |
+
+---
+
 ## 📁 Project Structure
 
 ```
@@ -58,7 +123,6 @@ portail/
 │   │   ├── urls.py           # Root URL config
 │   │   └── wsgi.py           # WSGI entry point
 │   ├── manage.py             # Django CLI
-│   ├── requirements.txt      # Python dependencies
 │   └── .env                  # Backend environment variables
 │
 ├── 📂 frontend/              # React Application
@@ -72,6 +136,8 @@ portail/
 │   ├── package.json          # Node dependencies
 │   └── .env                  # Frontend environment variables
 │
+├── requirements.txt          # Python dependencies for Vercel and local backend
+├── vercel.json               # Vercel build and routing config
 └── 📄 README.md              # You are here!
 ```
 
@@ -110,7 +176,7 @@ source venv/bin/activate
 ### 4️⃣ Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 ```
 
 ### 5️⃣ Apply database migrations
