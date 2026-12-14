@@ -1,366 +1,296 @@
 <div align="center">
 
-# 🌐 To_Do_List
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:163B32,100:467C67&height=210&section=header&text=tempo.&fontSize=82&fontColor=ffffff&fontAlignY=43&desc=Make%20time%20for%20what%20matters.&descSize=17&descAlignY=72" alt="Tempo — Make time for what matters" width="100%" />
 
-### A Modern Full-Stack Web Portal
+# Tempo — Task Management Platform
 
-[![Django](https://img.shields.io/badge/Django-5.x-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
-[![DRF](https://img.shields.io/badge/Django_REST_Framework-3.x-ff1709?style=for-the-badge&logo=django&logoColor=white)](https://www.django-rest-framework.org/)
-[![React](https://img.shields.io/badge/React-18.x-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/)
+**A modern workspace for planning, organizing and tracking everyday tasks.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
-[![Made with ❤️](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F-red?style=flat-square)](https://github.com/)
+[![React](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Django](https://img.shields.io/badge/Django-5-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![REST API](https://img.shields.io/badge/REST_API-DRF-A61B29?style=for-the-badge)](https://www.django-rest-framework.org/)
+
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![JWT](https://img.shields.io/badge/Auth-JWT-343434?style=flat-square&logo=jsonwebtokens)](https://jwt.io/)
+[![Vercel](https://img.shields.io/badge/Deployment-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com/)
+
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [API Reference](#api-reference) · [Deployment](#deployment)
 
 </div>
 
 ---
 
-## 📖 Project Description
+## Overview
 
-**Portail** is a full-stack web portal application built with **Django** on the backend and **React** on the frontend. It provides a robust, scalable foundation for building modern web applications featuring secure authentication, a real-time dashboard, and a clean REST API — all in one cohesive project.
+**Tempo** is a full-stack productivity application combining a React workspace with a Django REST API. It brings task management, daily planning, calendar navigation and progress tracking into a single French-language interface.
 
-Whether you're a beginner learning full-stack development or an experienced developer looking for a solid starting template, Portail is designed to be clean, readable, and easy to extend.
+The application offers two distinct experiences: a local demo workspace that can be explored without an account, and a personal workspace connected to the backend through JWT authentication. The project demonstrates frontend state management, REST API design, relational data modeling and user-scoped data access.
 
-> 💡 **Backend** serves data through a RESTful API · **Frontend** consumes it and renders a beautiful, responsive UI.
+## Features
 
----
+| Capability | Description |
+| :--- | :--- |
+| **Dashboard** | Overview of tasks, daily activity, upcoming deadlines and progress. |
+| **Task management** | Create, edit, delete and complete tasks. |
+| **Priorities & status** | Organize tasks by low, medium or high priority and track their lifecycle. |
+| **Calendar** | Browse deadlines by date and view tasks scheduled for a selected day. |
+| **Dedicated views** | Overview, all tasks, today, calendar and completed tasks. |
+| **Search** | Find tasks through the search dialog. |
+| **Authentication** | Register and sign in using Django and JWT access tokens. |
+| **Demo workspace** | Explore the interface without signing in; demo tasks persist in browser storage. |
+| **Personal workspace** | Authenticated tasks are retrieved from and saved to the REST API. |
+| **Responsive interface** | Navigation and layout adapt to smaller screens. |
 
-## 🛠️ Tech Stack
+### Task lifecycle
 
-| Layer | Technology | Purpose |
-|---|---|---|
-| 🐍 **Backend** | Django 5.x | Web framework & business logic |
-| 🔌 **API** | Django REST Framework | RESTful API endpoints |
-| ⚛️ **Frontend** | React 18.x | UI component library |
-| 🟨 **Language** | JavaScript (ES6+) | Frontend scripting |
-| 🗄️ **Database** | SQLite / PostgreSQL | Data persistence |
-| 🐙 **Version Control** | GitHub | Source control & collaboration |
-
----
-
-## 🚀 Déploiement Vercel + PostgreSQL
-
-Ce dépôt est prêt pour héberger le backend Django sur Vercel avec une base PostgreSQL.
-
-### 1️⃣ Créer la base de données
-
-Dans Vercel :
-
-1. Importez le projet depuis GitHub.
-2. Ouvrez le projet Vercel.
-3. Allez dans **Storage / Marketplace**.
-4. Ajoutez une base **Postgres** (Neon, Supabase, ou autre fournisseur proposé).
-5. Copiez l'URL de connexion PostgreSQL.
-
-### 2️⃣ Variables d'environnement Vercel
-
-Ajoutez ces variables dans **Project Settings > Environment Variables** :
-
-```env
-SECRET_KEY=une-cle-django-longue-et-secrete
-DEBUG=False
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
-ALLOWED_HOSTS=.vercel.app,votre-domaine.com
-CORS_ALLOWED_ORIGINS=https://votre-frontend.vercel.app
-CSRF_TRUSTED_ORIGINS=https://votre-backend.vercel.app
+```mermaid
+flowchart LR
+    A["Pending"] --> B["In progress"]
+    B --> C["Completed"]
+    A --> C
+    C --> A
 ```
 
-> Si Vercel injecte automatiquement `POSTGRES_URL` au lieu de `DATABASE_URL`, créez aussi une variable `DATABASE_URL` avec la même valeur.
+## Architecture
 
-### 3️⃣ Déployer
-
-Le fichier `vercel.json` route toutes les requêtes vers Django via `api/index.py`.
-Le build lance automatiquement :
-
-```bash
-python backend/manage.py collectstatic --noinput
+```mermaid
+flowchart LR
+    U["User"] --> F["React / Vite"]
+    F <--> L[("Browser storage")]
+    F <-->|"HTTP / JSON / JWT"| A["Django REST Framework"]
+    A --> S["Authentication & task services"]
+    S --> O["Django ORM"]
+    O <--> D[("SQLite / PostgreSQL")]
 ```
 
-### 4️⃣ Lancer les migrations sur PostgreSQL
+| Layer | Technologies |
+| :--- | :--- |
+| Frontend | React 18, JavaScript, Vite 6, CSS |
+| UI | Lucide React, Manrope, Fraunces |
+| Backend | Python 3.12, Django 5, Django REST Framework |
+| Authentication | Simple JWT, Django authentication |
+| Database | SQLite for local development; PostgreSQL via connection URL |
+| Deployment | Vercel Python runtime, WhiteNoise for Django static files |
 
-Après avoir créé la base, lancez les migrations avec la vraie valeur de `DATABASE_URL` :
+### Data model
 
-```bash
-cd backend
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require" python manage.py migrate
+```mermaid
+erDiagram
+    USER ||--o{ TASK : owns
+    USER ||--|| USER_PROFILE : has
+    TASK {
+        int id PK
+        int user_id FK
+        string title
+        text description
+        string status
+        string priority
+        date due_date
+        datetime created_at
+        datetime updated_at
+    }
+    USER_PROFILE {
+        int id PK
+        int user_id FK
+        text bio
+        string phone
+        datetime created_at
+    }
 ```
 
-Puis créez un administrateur si nécessaire :
+### Repository structure
 
-```bash
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require" python manage.py createsuperuser
-```
-
-### 5️⃣ Endpoints utiles
-
-| Endpoint | Description |
-|---|---|
-| `/api/register/` | Inscription |
-| `/api/login/` | Connexion JWT |
-| `/api/tasks/` | CRUD des tâches |
-| `/api/me/` | Utilisateur connecté |
-| `/admin/` | Admin Django |
-
----
-
-## 📁 Project Structure
-
-```
-portail/
-├── 📂 backend/               # Django REST API
-│   ├── core/                 # Main Django app
-│   │   ├── models.py         # Database models
-│   │   ├── views.py          # API views
-│   │   ├── serializers.py    # DRF serializers
-│   │   └── urls.py           # App URL routes
-│   ├── portail/              # Django project config
-│   │   ├── settings.py       # Project settings
-│   │   ├── urls.py           # Root URL config
-│   │   └── wsgi.py           # WSGI entry point
-│   ├── manage.py             # Django CLI
-│   └── .env                  # Backend environment variables
-│
-├── 📂 frontend/              # React Application
-│   ├── public/               # Static public assets
+```text
+To_Do_list/
+├── api/
+│   └── index.py              # Vercel Python entry point
+├── backend/
+│   ├── backend/              # Django configuration and root routes
+│   ├── tasks/
+│   │   ├── migrations/
+│   │   ├── management/       # Management commands
+│   │   ├── models.py         # Task and user profile models
+│   │   ├── serializers.py    # API serialization
+│   │   ├── views.py          # Authentication and task endpoints
+│   │   ├── urls.py           # REST routes
+│   │   └── admin.py
+│   └── manage.py
+├── frontend/
 │   ├── src/
-│   │   ├── components/       # Reusable UI components
-│   │   ├── pages/            # Page-level components
-│   │   ├── services/         # API call functions
-│   │   ├── App.js            # Root component
-│   │   └── index.js          # React entry point
-│   ├── package.json          # Node dependencies
-│   └── .env                  # Frontend environment variables
-│
-├── requirements.txt          # Python dependencies for Vercel and local backend
-├── vercel.json               # Vercel build and routing config
-└── 📄 README.md              # You are here!
+│   │   ├── App.jsx           # Workspace and application state
+│   │   ├── Dashboard.jsx     # Dashboard and calendar components
+│   │   ├── Dialogs.jsx       # Task, search and authentication dialogs
+│   │   ├── api.js            # HTTP client
+│   │   ├── task-data.js      # Demo data and date utilities
+│   │   └── styles.css
+│   ├── package.json
+│   └── vite.config.js
+├── .env.example
+├── requirements.txt
+├── vercel.json
+└── README.md
 ```
 
----
+## Getting Started
 
-## ⚙️ Backend Setup
+### 1. Prerequisites
 
-> **Prerequisites:** Python 3.10+ must be installed on your machine.
+- Python 3.12
+- Node.js 22 recommended, with npm
+- Git
 
-### 1️⃣ Navigate to the backend directory
+### 2. Clone the repository
 
 ```bash
+git clone https://github.com/admoujta/To_Do_list.git
+cd To_Do_list
+```
+
+### 3. Start the backend
+
+From the repository root:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment:
+
+| Platform | Command |
+| :--- | :--- |
+| macOS / Linux | `source .venv/bin/activate` |
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+
+```bash
+python -m pip install -r requirements.txt
 cd backend
-```
-
-### 2️⃣ Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-### 3️⃣ Activate the virtual environment
-
-**Windows:**
-```bash
-venv\Scripts\activate
-```
-
-**Mac / Linux:**
-```bash
-source venv/bin/activate
-```
-
-> ✅ You'll see `(venv)` appear in your terminal — that means it's working!
-
-### 4️⃣ Install dependencies
-
-```bash
-pip install -r ../requirements.txt
-```
-
-### 5️⃣ Apply database migrations
-
-```bash
 python manage.py migrate
-```
-
-### 6️⃣ Start the Django development server
-
-```bash
 python manage.py runserver
 ```
 
-> 🚀 The API is now live at **http://127.0.0.1:8000**
+SQLite is used automatically when no database connection URL is configured. For the Django administration interface, optionally run `python manage.py createsuperuser` from the backend directory.
 
----
+### 4. Start the frontend
 
-## 💻 Frontend Setup
-
-> **Prerequisites:** Node.js 18+ and npm must be installed.
-
-### 1️⃣ Navigate to the frontend directory
+Open another terminal at the repository root:
 
 ```bash
 cd frontend
+npm ci
+npm run dev
 ```
 
-### 2️⃣ Install dependencies
+| Service | Address |
+| :--- | :--- |
+| Tempo workspace | http://localhost:3000 |
+| Django REST API | http://127.0.0.1:8000/api/ |
+| Django administration | http://127.0.0.1:8000/admin/ |
+
+> Vite proxies local API requests to Django at port 8000. If the backend runs on another port, set `TEMPO_API_TARGET` before starting Vite.
+
+### Development checks
 
 ```bash
-npm install
+# Backend — from backend/
+python manage.py check
+
+# Frontend — from frontend/
+npm run build
 ```
 
-### 3️⃣ Start the React development server
+## API Reference
+
+All application endpoints are prefixed with `/api/`.
+
+| Method | Endpoint | Authentication | Description |
+| :--- | :--- | :---: | :--- |
+| POST | `/api/register/` | No | Register a user and obtain tokens |
+| POST | `/api/login/` | No | Authenticate and obtain tokens |
+| GET | `/api/me/` | JWT | Retrieve current user information |
+| GET | `/api/tasks/` | JWT | List personal tasks |
+| POST | `/api/tasks/` | JWT | Create a task |
+| GET | `/api/tasks/{id}/` | JWT | Retrieve a task |
+| PUT / PATCH | `/api/tasks/{id}/` | JWT | Update a task |
+| DELETE | `/api/tasks/{id}/` | JWT | Delete a task |
+| GET | `/api/tasks/stats/` | JWT | Retrieve task statistics |
+| POST | `/api/tasks/{id}/complete/` | JWT | Mark a task as completed |
+| POST | `/api/generate-tasks/` | JWT | Generate example tasks |
+
+### Example — create a task
 
 ```bash
-npm start
+curl -X POST http://127.0.0.1:8000/api/tasks/ \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Review project documentation","priority":"high","status":"pending"}'
 ```
 
-> 🚀 The app is now live at **http://localhost:3000**
+Use the access token returned by registration or login in place of the placeholder.
 
-Tempo s’ouvre sur un espace de démonstration. Les tâches de cet espace sont
-enregistrées dans le navigateur. L’inscription et la connexion utilisent l’API
-Django, que le serveur Vite joint à l’adresse `http://127.0.0.1:8000` en local.
-Si Django utilise un autre port, démarre Vite avec la variable
-`TEMPO_API_TARGET`. Par exemple, `TEMPO_API_TARGET=http://127.0.0.1:8017 npm start`.
+## Configuration
 
----
+The backend reads operating-system environment variables. The root `.env.example` documents the expected values; Django does not automatically load that file.
 
-## 🌍 Application URLs
+| Variable | Purpose |
+| :--- | :--- |
+| `SECRET_KEY` | Django signing secret; use a strong, unique value in production |
+| `DEBUG` | Debug mode; keep disabled in production |
+| `DATABASE_URL` | PostgreSQL connection URL; omit locally for SQLite |
+| `ALLOWED_HOSTS` | Comma-separated permitted backend hostnames |
+| `CORS_ALLOWED_ORIGINS` | Comma-separated permitted frontend origins |
+| `CSRF_TRUSTED_ORIGINS` | Comma-separated trusted origins for CSRF checks |
+| `VITE_API_BASE_URL` | Frontend API base URL for separate deployments |
+| `TEMPO_API_TARGET` | Optional local Vite proxy target |
 
-| Service | URL | Description |
-|---|---|---|
-| 🐍 Django API | `http://127.0.0.1:8000` | REST API & Django Admin |
-| ⚛️ React App | `http://localhost:3000` | Frontend user interface |
-| 🔧 Admin Panel | `http://127.0.0.1:8000/admin` | Django administration dashboard |
-| 📡 API Root | `http://127.0.0.1:8000/api/` | API endpoint explorer |
+For local debugging, set `DEBUG=True` in the backend process environment if needed. Never commit real credentials or tokens.
 
----
+## Deployment
 
-## ✨ Features
+The repository includes a Vercel configuration for the Django backend. Deploy the frontend and backend as separate services.
 
-- 🔐 **Authentication** — Secure login, registration, and token-based session management
-- 📊 **Dashboard** — Interactive overview with real-time data and statistics
-- 👥 **User Management** — Admin interface for creating, editing, and managing users
-- 🔗 **API Integration** — Clean REST API consumed seamlessly by the React frontend
-- 📱 **Responsive UI** — Mobile-first design that works on all screen sizes
-- 🛡️ **Protected Routes** — Route-level access control for authenticated users
-- 🌙 **Modern UX** — Clean, intuitive interface built with best practices
+**Backend (repository root)**
 
----
+1. Import the repository into Vercel and use the root configuration.
+2. Provision a PostgreSQL database.
+3. Set the production environment variables described above, including `DATABASE_URL` (or `POSTGRES_URL`).
+4. Deploy. The configured build command runs migrations and collects static files.
 
-## 🐙 GitHub Setup
+**Frontend (`frontend/`)**
 
-Get your project on GitHub with these steps:
+1. Create a separate Vercel project with `frontend` as its root directory.
+2. Use the Vite build command `npm run build` and output directory `dist`.
+3. Set `VITE_API_BASE_URL=https://your-backend.vercel.app/api` before building.
+4. Add the deployed frontend origin to the backend CORS configuration.
 
-```bash
-# Initialize a new Git repository
-git init
+## Security & Data Access
 
-# Stage all files
-git add .
+- Django authentication and JWT bearer tokens protect the task endpoints.
+- The backend scopes task queries to the authenticated user and assigns task ownership server-side.
+- Database credentials and deployment configuration are supplied through environment variables.
+- Demo tasks and the frontend session are stored in the browser.
 
-# Create your first commit
-git commit -m "Initial commit"
+Before production use, review token storage and expiry, enforce password validation at registration, configure rate limiting, use HTTPS and add automated authorization tests. These are hardening recommendations, not claims of completed security audits.
 
-# Rename branch to main
-git branch -M main
+## Roadmap
 
-# Link your remote repository (replace with your actual URL)
-git remote add origin YOUR_REPOSITORY_URL
-
-# Push to GitHub
-git push -u origin main
-```
-
-> 💡 Replace `YOUR_REPOSITORY_URL` with your actual GitHub repository URL,  
-> e.g. `https://github.com/your-username/portail.git`
-
----
-
-## 🔐 Environment Variables
-
-Create the following `.env` files — **never commit these to Git!**
-
-### `backend/.env`
-
-```env
-# Django
-SECRET_KEY=your-very-secret-django-key-here
-DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1
-
-# Database (leave blank to use default SQLite)
-DATABASE_URL=postgresql://user:password@localhost:5432/portail_db
-
-# CORS
-CORS_ALLOWED_ORIGINS=http://localhost:3000
-```
-
-### `frontend/.env`
-
-```env
-# À définir si le frontend et Django sont hébergés séparément.
-VITE_API_BASE_URL=https://votre-backend.vercel.app/api
-```
-
-> ⚠️ Add `.env` to your `.gitignore` to keep secrets out of version control.
-
-```bash
-# .gitignore
-.env
-venv/
-__pycache__/
-node_modules/
-*.pyc
-```
-
----
-
-## 🚀 Future Improvements
-
-Here are some planned features and enhancements:
-
-- [ ] 🌐 **Multi-language support** (i18n / l10n)
-- [ ] 📧 **Email notifications** via SMTP or SendGrid
-- [ ] 🔔 **Real-time notifications** using Django Channels & WebSockets
-- [ ] 🧪 **Automated testing** with pytest and React Testing Library
-- [ ] 🐳 **Docker support** for simplified deployment
-- [ ] ☁️ **Cloud deployment** guide (AWS / Railway / Render)
-- [ ] 📈 **Analytics dashboard** with charts and data visualization
-- [ ] 🎨 **Dark mode** toggle
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** — feel free to use, modify, and distribute it.
-
-```
-MIT License
-
-Copyright (c) 2024 Portail Contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-```
-
-See the full [LICENSE](LICENSE) file for details.
+- [ ] Automated frontend and backend regression tests
+- [ ] Improved session management and token refresh
+- [ ] Password reset and account recovery
+- [ ] Recurring tasks and deadline reminders
+- [ ] Additional productivity analytics
 
 ---
 
 <div align="center">
 
-Made with ❤️ by the **Portail Team**
+### Developed by Moujtahid Adam
 
-⭐ If you find this project useful, please give it a star on GitHub!
+[![GitHub](https://img.shields.io/badge/GitHub-admoujta-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/admoujta)
+
+**Plan with clarity. Work with focus. Make progress.**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:163B32,100:467C67&height=100&section=footer" width="100%" alt="" />
 
 </div>
