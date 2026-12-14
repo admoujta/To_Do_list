@@ -219,6 +219,12 @@ npm start
 
 > 🚀 The app is now live at **http://localhost:3000**
 
+Tempo s’ouvre sur un espace de démonstration. Les tâches de cet espace sont
+enregistrées dans le navigateur. L’inscription et la connexion utilisent l’API
+Django, que le serveur Vite joint à l’adresse `http://127.0.0.1:8000` en local.
+Si Django utilise un autre port, démarre Vite avec la variable
+`TEMPO_API_TARGET`. Par exemple, `TEMPO_API_TARGET=http://127.0.0.1:8017 npm start`.
+
 ---
 
 ## 🌍 Application URLs
@@ -295,9 +301,8 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000
 ### `frontend/.env`
 
 ```env
-# React App
-REACT_APP_API_BASE_URL=http://127.0.0.1:8000/api
-REACT_APP_NAME=Portail
+# À définir si le frontend et Django sont hébergés séparément.
+VITE_API_BASE_URL=https://votre-backend.vercel.app/api
 ```
 
 > ⚠️ Add `.env` to your `.gitignore` to keep secrets out of version control.
