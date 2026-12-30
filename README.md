@@ -1,32 +1,59 @@
-<img src="frontend/src/assets/tempo-ribbon.webp" align="right" width="240" alt="Tempo's signature ribbon artwork" />
-
-<sub>PERSONAL PRODUCTIVITY / FULL-STACK APPLICATION</sub>
+<div align="center">
 
 # tempo.
 
-### Less noise. More focus.
+### Personal Productivity & Task Management
 
-A calmer way to organize your day, manage deadlines and see your progress.
+**Less noise. More focus.**
 
-Tempo is a personal task workspace with a French-language interface, a local demo you can explore without signing in, and a connected account for your own tasks.
+A full-stack task management workspace designed for everyday planning, clear priorities and meaningful progress.
 
-[Get started](#run-tempo-locally) · [Explore the product](#a-workspace-built-around-your-day) · [Technical documentation](#under-the-hood)
+![Full Stack](https://img.shields.io/badge/Full--Stack-Application-371E3E?style=flat-square)
+![Interface](https://img.shields.io/badge/Interface-French-E78374?style=flat-square)
+![Demo](https://img.shields.io/badge/Demo-No_Sign--In_Required-2D806A?style=flat-square)
+![API](https://img.shields.io/badge/API-REST-475569?style=flat-square)
 
-<br clear="both" />
+![React](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5-092E20?style=for-the-badge&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/Django_REST-Framework-A30000?style=for-the-badge)
+
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-111827?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#rest-api) · [Deployment](#deployment)
+
+</div>
 
 ---
 
-## A workspace built around your day
+## Overview
 
-| | Experience |
+**Tempo** transforms the traditional to-do list into a focused personal productivity workspace. It combines a responsive React interface, a Django REST API and a relational data model to help users manage tasks, organize deadlines and track completion from a single workspace.
+
+The application offers two independent experiences: a browser-based demo for immediate exploration, and an authenticated workspace for account-specific tasks.
+
+| **5** workspace views | **3** task statuses | **3** priority levels | **2** workspace modes |
+| :---: | :---: | :---: | :---: |
+| Overview, Tasks, Today, Calendar, Completed | Pending, In progress, Completed | Low, Medium, High | Demo and personal account |
+
+## Features
+
+| Module | Capabilities |
 | :--- | :--- |
-| **01 / Overview** | See what needs your attention, monitor progress and anticipate upcoming deadlines. |
-| **02 / All tasks** | Create, edit, search and organize tasks by priority, status and due date. |
-| **03 / Today** | Focus on the tasks scheduled for the current day. |
-| **04 / Calendar** | Navigate between dates and plan upcoming work. |
-| **05 / Completed** | Keep track of finished tasks and see what you've accomplished. |
-
-> **One task at a time.** Each task has a title, an optional description, a priority, a status and an optional deadline.
+| 📊 **Dashboard** | Daily summary, completion percentage, status breakdown and upcoming deadlines |
+| ✅ **Task management** | Create, read, edit, delete, complete and reopen tasks |
+| 🔍 **Search & organization** | Search tasks, filter by status and priority, sort by deadline or priority |
+| 📅 **Interactive calendar** | Navigate months, select dates and review scheduled tasks |
+| 🎯 **Today** | Focus on tasks due today and track daily completion |
+| 🗂️ **Completed** | Review finished tasks and reopen them when needed |
+| 🔐 **Authentication** | Register, sign in and access personal tasks using JWT bearer authentication |
+| 💾 **Persistence** | Browser storage in demo mode; database persistence in account mode |
+| 📱 **Responsive UI** | Adaptable navigation, task dialogs and contextual feedback |
 
 ### Two ways to work
 
@@ -34,52 +61,160 @@ Tempo is a personal task workspace with a French-language interface, a local dem
 <tr>
 <td width="50%" valign="top">
 
-**Explore freely**
+**Demo workspace**
 
-Try the demo workspace without creating an account. Changes are saved locally in your browser.
+- No account required
+- Preloaded example tasks
+- Create and edit tasks directly
+- Changes stay in browser storage
+- No API needed for demo task operations
 
 </td>
 <td width="50%" valign="top">
 
-**Make it yours**
+**Personal workspace**
 
-Register or sign in to create a personal workspace. Your tasks are managed through the Django API and associated with your account.
+- Register or sign in
+- Access account-specific task records
+- Create, edit and delete through the API
+- Store tasks in the relational database
+- Sign out to return to the demo
 
 </td>
 </tr>
 </table>
 
-## Designed with intention
+> [!NOTE]
+> Demo tasks and authenticated tasks are separate. Creating an account does not automatically import demo tasks.
 
-Tempo's visual language is built around warm paper tones, deep plum and soft coral, paired with Fraunces and Manrope typography.
+### Keyboard shortcuts
 
-| Palette | Role |
+| Shortcut | Action |
 | :--- | :--- |
-| ![#F8F7F4](https://img.shields.io/badge/%20-F8F7F4?style=flat-square) `#F8F7F4` | Paper |
-| ![#371E3E](https://img.shields.io/badge/%20-371E3E?style=flat-square) `#371E3E` | Plum |
-| ![#E78374](https://img.shields.io/badge/%20-E78374?style=flat-square) `#E78374` | Coral |
-| ![#F8ECE6](https://img.shields.io/badge/%20-F8ECE6?style=flat-square) `#F8ECE6` | Peach |
+| `Ctrl + K` / `⌘ + K` | Open task search |
+| `N` | Create a task when the workspace is ready |
+| `Esc` | Close the mobile navigation |
 
-The interface includes responsive navigation, a calendar, progress indicators, task dialogs and contextual feedback. Its design prioritizes a readable, focused workspace over visual clutter.
+## Architecture
 
----
+Tempo separates presentation, REST communication, application logic and persistence. The React workspace uses local state and browser storage for the demo, while authenticated operations are sent to Django.
 
-## Run Tempo locally
+```mermaid
+flowchart TD
+    U["User"] --> UI["React 18 · Vite"]
+    UI --> M{"Workspace mode"}
+    M -->|Demo| LS["Browser localStorage"]
+    M -->|Authenticated| API["Django REST API"]
+    API --> AUTH["Simple JWT authentication"]
+    AUTH --> V["Task views · serializers"]
+    V --> ORM["Django ORM"]
+    ORM --> DB[("SQLite / PostgreSQL")]
+    classDef ui fill:#F8ECE6,stroke:#E78374,color:#371E3E
+    classDef storage fill:#E9F3EF,stroke:#2D806A,color:#174936
+    classDef logic fill:#F0E8F2,stroke:#82618A,color:#371E3E
+    class U,UI,M ui
+    class API,AUTH,V,ORM logic
+    class LS,DB storage
+```
 
-**Requirements:** Python 3.12, Node.js (22 recommended), npm and Git.
+| Layer | Implementation | Responsibility |
+| :--- | :--- | :--- |
+| Presentation | React, JavaScript, CSS | Workspace views, dialogs, navigation and interaction |
+| Development tooling | Vite, npm | Development server, API proxy and frontend build |
+| Communication | Fetch API, HTTP/JSON | REST requests, bearer headers and error handling |
+| Application | Django, Django REST Framework | Authentication endpoints, serializers and CRUD operations |
+| Data access | Django ORM | Model relationships, queries and migrations |
+| Persistence | SQLite, PostgreSQL, localStorage | Local demo and database-backed account data |
+
+## Technology stack
+
+| Technology | Role |
+| :--- | :--- |
+| **React 18** | Component-based interface and state management |
+| **JavaScript** | Frontend application logic |
+| **Vite 6** | Development server and frontend bundling |
+| **CSS** | Responsive layout and visual system |
+| **Lucide React** | Interface icons |
+| **Fraunces · Manrope** | Self-hosted typography via Fontsource |
+| **Python 3.12 · Django 5** | Backend development and application framework |
+| **Django REST Framework** | REST API, validation and serialization |
+| **Simple JWT** | Token-based authentication |
+| **SQLite · PostgreSQL** | Relational database options for local and hosted environments |
+| **django-cors-headers** | Cross-origin request configuration |
+| **WhiteNoise** | Backend static file serving |
+| **Vercel** | Deployment configuration |
+
+## Data model
+
+```mermaid
+erDiagram
+    USER ||--o{ TASK : owns
+    USER ||--|| USER_PROFILE : has
+    TASK {
+        int id PK
+        int user_id FK
+        string title
+        text description
+        string status
+        string priority
+        date due_date
+        datetime created_at
+        datetime updated_at
+    }
+    USER_PROFILE {
+        int id PK
+        int user_id FK
+        text bio
+        string phone
+        datetime created_at
+    }
+```
+
+| Task property | Description |
+| :--- | :--- |
+| `title` | Required task name, up to 200 characters |
+| `description` | Optional task details |
+| `status` | `pending`, `in_progress` or `completed` |
+| `priority` | `low`, `medium` or `high` |
+| `due_date` | Optional deadline |
+| `created_at`, `updated_at` | Automatically managed timestamps |
+
+Task ownership is assigned server-side. Authenticated task queries are filtered by the current user. The model indexes the user/status combination and due date.
+
+## Quick start
+
+**Prerequisites:** Git, Python 3.12, Node.js (22 recommended) and npm.
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/admoujta/To_Do_list.git
 cd To_Do_list
 ```
 
-**Terminal 01 — Django**
+### 2. Start the backend
+
+From the repository root:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment: `source .venv/bin/activate` on macOS/Linux, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell.
+Activate the virtual environment:
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies, apply migrations and launch Django:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -88,9 +223,9 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-**Terminal 02 — React**
+### 3. Start the frontend
 
-From the repository root:
+In a new terminal, from the repository root:
 
 ```bash
 cd frontend
@@ -98,82 +233,39 @@ npm ci
 npm run dev
 ```
 
-Open **[localhost:3000](http://localhost:3000)** to explore Tempo.
+### 4. Explore Tempo
 
-The API runs at `http://127.0.0.1:8000/api/`. Vite forwards local API requests to Django; SQLite is selected automatically if no database URL is configured.
+| Service | Local address |
+| :--- | :--- |
+| **React workspace** | [http://localhost:3000](http://localhost:3000) |
+| **Django API** | [http://127.0.0.1:8000/api/](http://127.0.0.1:8000/api/) |
+| **Django admin** | [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/) |
 
----
+> [!TIP]
+> Start with demo mode to explore the interface immediately. To test registration and personal task persistence, keep both the frontend and backend running. SQLite is selected automatically when no database URL is configured.
 
-## Under the hood
+## REST API
 
-```text
-  React / Vite                    Django REST Framework
-  ┌─────────────────┐             ┌──────────────────┐
-  │ Workspace       │  HTTP/JSON  │ Authentication   │
-  │ Calendar        │ ◄─────────► │ Task endpoints   │
-  │ Task dialogs    │     JWT     │ Django ORM       │
-  └────────┬────────┘             └────────┬─────────┘
-           │                               │
-     Browser storage                SQLite / PostgreSQL
-     (demo + session)               (personal tasks)
-```
+All routes below are relative to the backend origin.
 
-| Frontend | Backend | Persistence |
-| :--- | :--- | :--- |
-| React 18 · Vite 6 · JavaScript | Python 3.12 · Django 5 · DRF · Simple JWT | SQLite · PostgreSQL |
-
-<details>
-<summary><strong>01 — Repository structure</strong></summary>
-
-<br />
-
-```text
-To_Do_list/
-├── api/index.py              # Vercel entry point
-├── backend/
-│   ├── backend/              # Settings and root routing
-│   ├── tasks/
-│   │   ├── models.py
-│   │   ├── serializers.py
-│   │   ├── views.py
-│   │   ├── urls.py
-│   │   ├── migrations/
-│   │   └── management/
-│   └── manage.py
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── Dashboard.jsx
-│   │   ├── Dialogs.jsx
-│   │   ├── api.js
-│   │   ├── task-data.js
-│   │   └── styles.css
-│   ├── package.json
-│   └── vite.config.js
-├── .env.example
-├── requirements.txt
-└── vercel.json
-```
-
-</details>
+| Method | Endpoint | Purpose | Access |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/register/` | Create an account and obtain tokens | Public |
+| `POST` | `/api/login/` | Obtain JWT tokens | Public |
+| `GET` | `/api/me/` | Retrieve current user | JWT |
+| `GET` | `/api/tasks/` | List personal tasks | JWT |
+| `POST` | `/api/tasks/` | Create a task | JWT |
+| `GET` | `/api/tasks/{id}/` | Retrieve a task | JWT |
+| `PUT` / `PATCH` | `/api/tasks/{id}/` | Update a task | JWT |
+| `DELETE` | `/api/tasks/{id}/` | Delete a task | JWT |
+| `GET` | `/api/tasks/stats/` | Task statistics | JWT |
+| `POST` | `/api/tasks/{id}/complete/` | Mark a task complete | JWT |
+| `POST` | `/api/generate-tasks/` | Generate example tasks | JWT |
 
 <details>
-<summary><strong>02 — REST API reference</strong></summary>
+<summary><strong>Example — Create a task using the REST API</strong></summary>
 
-<br />
-
-| Method | Endpoint | Purpose |
-| :--- | :--- | :--- |
-| POST | `/api/register/` | Create an account |
-| POST | `/api/login/` | Obtain JWT tokens |
-| GET | `/api/me/` | Current user |
-| GET, POST | `/api/tasks/` | List or create tasks |
-| GET, PUT, PATCH, DELETE | `/api/tasks/{id}/` | Retrieve, update or delete a task |
-| GET | `/api/tasks/stats/` | Task statistics |
-| POST | `/api/tasks/{id}/complete/` | Complete a task |
-| POST | `/api/generate-tasks/` | Generate example tasks |
-
-All endpoints except registration and login require an authenticated user.
+Use the access token returned by registration or login.
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/tasks/ \
@@ -184,70 +276,107 @@ curl -X POST http://127.0.0.1:8000/api/tasks/ \
 
 </details>
 
-<details>
-<summary><strong>03 — Data model and access control</strong></summary>
+## Project structure
 
-<br />
+```text
+To_Do_list/
+├── api/
+│   └── index.py              # Vercel backend entry point
+├── backend/
+│   ├── backend/              # Django settings and root routing
+│   ├── tasks/
+│   │   ├── models.py         # Task and user profile models
+│   │   ├── serializers.py    # REST serialization
+│   │   ├── views.py          # Authentication and task operations
+│   │   ├── urls.py           # API routes
+│   │   ├── migrations/
+│   │   └── management/
+│   └── manage.py
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx           # Workspace state and navigation
+│   │   ├── Dashboard.jsx     # Calendar, task list and progress
+│   │   ├── Dialogs.jsx       # Task, search and account dialogs
+│   │   ├── api.js            # REST client
+│   │   ├── task-data.js      # Demo tasks and date utilities
+│   │   └── styles.css        # Visual system
+│   ├── package.json
+│   └── vite.config.js
+├── .env.example
+├── requirements.txt
+├── vercel.json
+└── README.md
+```
 
-- A Django user can own multiple tasks and has one extended user profile.
-- Task statuses: `pending`, `in_progress`, `completed`.
-- Priorities: `low`, `medium`, `high`.
-- JWT bearer authentication is required for personal task operations.
-- Task queries are scoped to the current user; ownership is assigned by the server.
-- Demo data and frontend session information are persisted in browser storage.
+## Design system
 
-For production hardening, review token storage, password validation, rate limiting and automated authorization tests.
+Tempo's French-language interface uses warm paper tones, deep plum and soft coral. Fraunces and Manrope balance character with readability.
 
-</details>
+| Color | Token | Purpose |
+| :--- | :--- | :--- |
+| ![Paper](https://img.shields.io/badge/%20-F8F7F4?style=flat-square) | `#F8F7F4` | Paper background |
+| ![Plum](https://img.shields.io/badge/%20-371E3E?style=flat-square) | `#371E3E` | Primary text and identity |
+| ![Coral](https://img.shields.io/badge/%20-E78374?style=flat-square) | `#E78374` | Accent |
+| ![Peach](https://img.shields.io/badge/%20-F8ECE6?style=flat-square) | `#F8ECE6` | Soft surfaces |
 
-<details>
-<summary><strong>04 — Environment and deployment</strong></summary>
+The interface includes a responsive sidebar, calendar navigation, keyboard shortcuts, focusable dialogs and task-operation feedback.
 
-<br />
+## Deployment
 
-The backend reads environment variables from the process environment. Refer to the root `.env.example` for configuration; Django does not load it automatically.
+Tempo includes configuration for deploying the Django backend on **Vercel** and can use a separately hosted Vite frontend.
+
+### Environment variables
+
+See [`.env.example`](.env.example) for backend configuration. Set variables in your process environment or hosting dashboard; Django does not automatically load the example file.
 
 | Variable | Purpose |
 | :--- | :--- |
 | `SECRET_KEY` | Django signing secret |
-| `DEBUG` | Debug mode; disable in production |
-| `DATABASE_URL` | PostgreSQL connection string; omit locally for SQLite |
+| `DEBUG` | Set to `False` for production |
+| `DATABASE_URL` | PostgreSQL connection string; omit for local SQLite |
 | `ALLOWED_HOSTS` | Allowed backend hostnames |
 | `CORS_ALLOWED_ORIGINS` | Allowed frontend origins |
 | `CSRF_TRUSTED_ORIGINS` | Trusted CSRF origins |
-| `VITE_API_BASE_URL` | API base URL for separately hosted frontend |
-| `TEMPO_API_TARGET` | Local development proxy override |
+| `VITE_API_BASE_URL` | API URL for a separately hosted frontend |
+| `TEMPO_API_TARGET` | Local Vite proxy target override |
 
-**Vercel backend:** use the repository root, provision PostgreSQL, configure the environment variables and deploy. The included build command applies migrations and collects static files.
+1. **Backend:** use the repository root, provision PostgreSQL, configure the environment variables and deploy using the included [Vercel configuration](vercel.json). Its build command applies migrations and collects static files.
+2. **Frontend:** create a separate project rooted at `frontend/`. Use `npm run build`, output directory `dist`, and set `VITE_API_BASE_URL` to your deployed backend URL with the `/api` suffix.
+3. Allow the deployed frontend origin in the backend CORS configuration.
 
-**Vercel frontend:** create a separate project rooted at `frontend/`, build with `npm run build`, serve `dist`, and set `VITE_API_BASE_URL=https://your-backend.vercel.app/api`. Configure the backend to allow the deployed frontend origin.
+> [!IMPORTANT]
+> Never commit real secrets or access tokens. Configure a unique production secret and use HTTPS. The current frontend stores its access token in browser storage; production hardening should address token storage, password validation, rate limiting and automated authorization coverage.
 
-Never commit actual credentials or access tokens.
+## Development checks
 
-</details>
-
-<details>
-<summary><strong>05 — Development checks and next steps</strong></summary>
-
-<br />
+Run these checks from the repository root after installing dependencies and activating the Python environment:
 
 ```bash
-# From backend/
-python manage.py check
-
-# From frontend/
-npm run build
+python backend/manage.py check
+npm --prefix frontend run build
 ```
 
-Potential improvements: automated regression tests, stronger session management, password recovery, recurring tasks and deadline reminders.
+For a functional smoke test, create a demo task, change its priority, mark it complete, reload the page, then sign in to check account-specific persistence.
 
-</details>
+## Roadmap
+
+Potential enhancements for future iterations:
+
+- [ ] Automated regression and authorization tests
+- [ ] Stronger session management and password recovery
+- [ ] Recurring tasks and deadline reminders
+- [ ] Additional productivity insights
 
 ---
 
-<sub>DESIGNED & DEVELOPED BY</sub>
+<div align="center">
 
-**[Moujtahid Adam](https://github.com/admoujta)**  
-Full-stack development · Software engineering
+**Developed by [Moujtahid Adam](https://github.com/admoujta)**
+
+Full-Stack Development · Software Engineering
+
+[GitHub](https://github.com/admoujta) · [Report an issue](https://github.com/admoujta/To_Do_list/issues)
 
 *Make room for what matters.*
+
+</div>
