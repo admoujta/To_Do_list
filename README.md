@@ -1,29 +1,36 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/todo-list-logo-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/todo-list-logo.webp">
+  <img src="docs/assets/todo-list-logo-dark.webp" alt="To Do List — checklist logo" width="224">
+</picture>
+
 # To Do List
 
-### Personal Productivity & Task Management
+**Personal Productivity &amp; Task Management**
 
-**Less noise. More focus.**
+Less noise. More focus.
 
-A full-stack task management workspace designed for everyday planning, clear priorities and meaningful progress.
+A modern full-stack workspace for managing tasks, planning deadlines and tracking meaningful progress.
 
 ![Full Stack](https://img.shields.io/badge/Full--Stack-Application-371E3E?style=flat-square)
-![Interface](https://img.shields.io/badge/Interface-French-E78374?style=flat-square)
-![Demo](https://img.shields.io/badge/Demo-No_Sign--In_Required-2D806A?style=flat-square)
-![API](https://img.shields.io/badge/API-REST-475569?style=flat-square)
+![Interface](https://img.shields.io/badge/Interface-French-B45347?style=flat-square)
+![Demo](https://img.shields.io/badge/Demo-No_Sign--In_Required-2D705D?style=flat-square)
+![API](https://img.shields.io/badge/API-REST-5B4362?style=flat-square)
 
-![React](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-5-092E20?style=for-the-badge&logo=django&logoColor=white)
-![DRF](https://img.shields.io/badge/Django_REST-Framework-A30000?style=for-the-badge)
+![React](https://img.shields.io/badge/React-18-371E3E?style=for-the-badge&logo=react&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-371E3E?style=for-the-badge&logo=javascript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-371E3E?style=for-the-badge&logo=vite&logoColor=white)
 
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-Authentication-111827?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-B45347?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5-B45347?style=for-the-badge&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/Django_REST-Framework-B45347?style=for-the-badge)
+
+![SQLite](https://img.shields.io/badge/SQLite-2D705D?style=for-the-badge&logo=sqlite&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-2D705D?style=for-the-badge&logo=postgresql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-5B4362?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-Deployment-5B4362?style=for-the-badge&logo=vercel&logoColor=white)
 
 [Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#rest-api) · [Deployment](#deployment)
 
@@ -302,6 +309,7 @@ To_Do_list/
 │   │   └── styles.css        # Visual system
 │   ├── package.json
 │   └── vite.config.js
+├── docs/assets/              # README branding (light and dark)
 ├── .env.example
 ├── requirements.txt
 ├── vercel.json
@@ -310,7 +318,7 @@ To_Do_list/
 
 ## Design system
 
-The French-language interface uses warm paper tones, deep plum and soft coral. Fraunces and Manrope balance character with readability.
+The French-language interface uses warm paper tones, deep plum and soft coral. The checklist logo reflects the same identity, with an alternative for GitHub's dark theme. Fraunces and Manrope balance character with readability.
 
 | Color | Token | Purpose |
 | :--- | :--- | :--- |
