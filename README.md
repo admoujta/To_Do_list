@@ -1,6 +1,6 @@
 <div align="center">
 
-# tempo.
+# To Do List
 
 ### Personal Productivity & Task Management
 
@@ -33,7 +33,7 @@ A full-stack task management workspace designed for everyday planning, clear pri
 
 ## Overview
 
-**Tempo** transforms the traditional to-do list into a focused personal productivity workspace. It combines a responsive React interface, a Django REST API and a relational data model to help users manage tasks, organize deadlines and track completion from a single workspace.
+**To Do List** transforms the traditional to-do list into a focused personal productivity workspace. It combines a responsive React interface, a Django REST API and a relational data model to help users manage tasks, organize deadlines and track completion from a single workspace.
 
 The application offers two independent experiences: a browser-based demo for immediate exploration, and an authenticated workspace for account-specific tasks.
 
@@ -97,7 +97,7 @@ The application offers two independent experiences: a browser-based demo for imm
 
 ## Architecture
 
-Tempo separates presentation, REST communication, application logic and persistence. The React workspace uses local state and browser storage for the demo, while authenticated operations are sent to Django.
+To Do List separates presentation, REST communication, application logic and persistence. The React workspace uses local state and browser storage for the demo, while authenticated operations are sent to Django.
 
 ```mermaid
 flowchart TD
@@ -233,7 +233,7 @@ npm ci
 npm run dev
 ```
 
-### 4. Explore Tempo
+### 4. Explore the application
 
 | Service | Local address |
 | :--- | :--- |
@@ -310,7 +310,7 @@ To_Do_list/
 
 ## Design system
 
-Tempo's French-language interface uses warm paper tones, deep plum and soft coral. Fraunces and Manrope balance character with readability.
+The French-language interface uses warm paper tones, deep plum and soft coral. Fraunces and Manrope balance character with readability.
 
 | Color | Token | Purpose |
 | :--- | :--- | :--- |
@@ -323,7 +323,7 @@ The interface includes a responsive sidebar, calendar navigation, keyboard short
 
 ## Deployment
 
-Tempo includes configuration for deploying the Django backend on **Vercel** and can use a separately hosted Vite frontend.
+The project includes configuration for deploying the Django backend on **Vercel** and can use a separately hosted Vite frontend.
 
 ### Environment variables
 
